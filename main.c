@@ -16,13 +16,23 @@ int analyze_file(const char *filename, FileStats *stats){
 
     int c;
 
+    char line[256];
+
     if(file == NULL){
-	printf("File does not exits");
+	printf("Error: could not open file\n");
 	return 0;
     }else{
 	while((c = fgetc(file)) != EOF){
+	    if(isspace((unsigned char) c) != 0){
+		stats->words++;
+	    }
 	    stats->characters++;
 	}
+	rewind(file);
+	while(fgets(line, sizeof(line), file) != NULL){
+	    stats->lines++;
+	}
+	rewind(file);
     }
 
     fclose(file);
@@ -34,13 +44,17 @@ int main(int argc, char *argv[]){
 
     FileStats stats;
 
+    if(argv[1] == NULL){
+	printf("Usage: file_analyzer <filename>\n");
+	return 1;
+    }
 
     int c;
 
     if(analyze_file(argv[1], &stats) != 1){
-	printf("Error: failed to analyze file");
+	printf("Undefined error\n");
     }else{
-	printf("File Statistics\n---------------\nCharacters: %d\nWords: \nLines: \n", stats.characters);
+	printf("File Statistics\n---------------\nCharacters: %d\nWords: %d\nLines: %d\n", stats.characters, stats.words, stats.lines);
     }
 
     return 0;
