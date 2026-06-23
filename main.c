@@ -8,6 +8,8 @@ typedef struct
     int characters;
     int words;
     int lines;
+    int numbers;
+    int letters;
 } FileStats;
 
 int analyze_file(const char *filename, FileStats *stats){
@@ -18,21 +20,31 @@ int analyze_file(const char *filename, FileStats *stats){
 
     char line[256];
 
+    int in_word = 0;
+
     if(file == NULL){
 	printf("Error: could not open file\n");
 	return 0;
-    }else{
-	while((c = fgetc(file)) != EOF){
-	    if(isspace((unsigned char) c) != 0){
-		stats->words++;
-	    }
-	    stats->characters++;
+    }
+    while((c = fgetc(file)) != EOF){
+	if(isspace((unsigned char) c)){
+	    in_word = 0;
+	}else if(in_word == 0){
+	    stats->words++;
+	    in_word = 1;
 	}
-	rewind(file);
-	while(fgets(line, sizeof(line), file) != NULL){
-	    stats->lines++;
+	if(isdigit((unsigned char) c) != 0){
+	    stats->numbers++;
 	}
-	rewind(file);
+	if(isalpha((unsigned char) c) != 0){
+	    stats->letters++;
+	}
+	stats->characters++;
+    }
+    rewind(file);
+    while(fgets(line, sizeof(line), file) != NULL){
+	stats->lines++;
+
     }
 
     fclose(file);
@@ -42,19 +54,19 @@ int analyze_file(const char *filename, FileStats *stats){
 
 int main(int argc, char *argv[]){
 
-    FileStats stats;
+    FileStats stats = {0};
 
-    if(argv[1] == NULL){
+
+    if(argc < 2){
 	printf("Usage: file_analyzer <filename>\n");
 	return 1;
     }
 
-    int c;
 
     if(analyze_file(argv[1], &stats) != 1){
 	printf("Undefined error\n");
     }else{
-	printf("File Statistics\n---------------\nCharacters: %d\nWords: %d\nLines: %d\n", stats.characters, stats.words, stats.lines);
+	printf("File Statistics\n---------------\nCharacters: %d\nWords: %d\nLines: %d\nNumbers: %d\nLetters: %d\n", stats.characters, stats.words, stats.lines, stats.numbers, stats.letters);
     }
 
     return 0;
