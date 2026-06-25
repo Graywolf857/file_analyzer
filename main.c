@@ -3,6 +3,7 @@
 #include <string.h>
 #include <ctype.h>
 
+/*this is a test comment*/
 typedef struct
 {
     int characters;
