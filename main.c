@@ -13,7 +13,32 @@ typedef struct
     int letters;
 } FileStats;
 
-int analyze_file(const char *filename, FileStats *stats){
+int
+analyze_file(const char *filename, FileStats *stats);
+
+int
+main(int argc, char *argv[]){
+
+    FileStats stats = {0};
+
+
+    if(argc < 2){
+	printf("Usage: file_analyzer <filename>\n");
+	return 1;
+    }
+
+
+    if(analyze_file(argv[1], &stats) != 1){
+	printf("Undefined error\n");
+    }else{
+	printf("File Statistics\n---------------\nCharacters: %d\nWords: %d\nLines: %d\nNumbers: %d\nLetters: %d\n", stats.characters, stats.words, stats.lines, stats.numbers, stats.letters);
+    }
+
+    return 0;
+}
+
+int
+analyze_file(const char *filename, FileStats *stats){
 
     FILE *file = fopen(filename, "r");
 
@@ -51,24 +76,4 @@ int analyze_file(const char *filename, FileStats *stats){
     fclose(file);
 
     return 1;
-}
-
-int main(int argc, char *argv[]){
-
-    FileStats stats = {0};
-
-
-    if(argc < 2){
-	printf("Usage: file_analyzer <filename>\n");
-	return 1;
-    }
-
-
-    if(analyze_file(argv[1], &stats) != 1){
-	printf("Undefined error\n");
-    }else{
-	printf("File Statistics\n---------------\nCharacters: %d\nWords: %d\nLines: %d\nNumbers: %d\nLetters: %d\n", stats.characters, stats.words, stats.lines, stats.numbers, stats.letters);
-    }
-
-    return 0;
 }
