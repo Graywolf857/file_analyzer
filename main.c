@@ -23,15 +23,15 @@ main(int argc, char *argv[]){
 
 
     if(argc < 2){
-	printf("Usage: file_analyzer <filename>\n");
-	return 1;
+        printf("Usage: file_analyzer <filename>\n");
+        return 1;
     }
 
 
     if(analyze_file(argv[1], &stats) != 1){
-	printf("Undefined error\n");
+        printf("Undefined error\n");
     }else{
-	printf("File Statistics\n---------------\nCharacters: %d\nWords: %d\nLines: %d\nNumbers: %d\nLetters: %d\n", stats.characters, stats.words, stats.lines, stats.numbers, stats.letters);
+        printf("File Statistics\n---------------\nCharacters: %d\nWords: %d\nLines: %d\nNumbers: %d\nLetters: %d\n", stats.characters, stats.words, stats.lines, stats.numbers, stats.letters);
     }
 
     return 0;
@@ -49,27 +49,27 @@ analyze_file(const char *filename, FileStats *stats){
     int in_word = 0;
 
     if(file == NULL){
-	printf("Error: could not open file\n");
-	return 0;
+        printf("Error: could not open file\n");
+        return 0;
     }
     while((c = fgetc(file)) != EOF){
-	if(isspace((unsigned char) c)){
-	    in_word = 0;
-	}else if(in_word == 0){
-	    stats->words++;
-	    in_word = 1;
-	}
-	if(isdigit((unsigned char) c) != 0){
-	    stats->numbers++;
-	}
-	if(isalpha((unsigned char) c) != 0){
-	    stats->letters++;
-	}
-	stats->characters++;
+        if(isspace((unsigned char) c)){
+            in_word = 0;
+        }else if(in_word == 0){
+            stats->words++;
+            in_word = 1;
+        }
+        if(isdigit((unsigned char) c) != 0){
+            stats->numbers++;
+        }
+        if(isalpha((unsigned char) c) != 0){
+            stats->letters++;
+        }
+        stats->characters++;
     }
     rewind(file);
     while(fgets(line, sizeof(line), file) != NULL){
-	stats->lines++;
+        stats->lines++;
 
     }
 
